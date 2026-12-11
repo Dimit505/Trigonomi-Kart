@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Trigonomi Kart: The Periodic Race</title>
+<meta name="claude:search" content="Game balapan kart pandangan atas untuk belajar trigonometri SMA: fungsi periodik, grafik sinus, cosinus, tangen. Lintasan berbentuk gelombang, kotak misteri berisi soal, power-up, refleksi. Mirip game kart racing bertema gelap neon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#22e6ff;--b:#3b6bff;--m:#ff3df2;--y:#ffd93d;--card:#14143aee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 15% 0,#2d1066,transparent 50%),radial-gradient(circle at 90% 100%,#06356b,transparent 50%),#07071a;color:#e8ecff;font:500 18px Rajdhani,'Segoe UI',sans-serif;overflow-x:hidden}
+h1,h2,h3,.btn{font-family:Orbitron,'Segoe UI',sans-serif}h1{font-size:clamp(24px,6vw,46px);margin:.2em 0;text-shadow:0 0 18px var(--c)}h2{color:var(--c);text-shadow:0 0 10px var(--c)}
+.scr{display:none;min-height:100%;padding:16px;max-width:1000px;margin:auto}.scr.on{display:block;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.btn{background:linear-gradient(135deg,var(--b),var(--m));border:0;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;font-weight:800;cursor:pointer;margin:4px;box-shadow:0 0 14px #3b6bff88;transition:.2s;letter-spacing:1px}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 26px var(--c)}.btn.g{background:#1d1d4a;box-shadow:none;border:1px solid #3b6bff}
+.card{background:var(--card);border:1px solid #3b6bff66;border-radius:18px;padding:16px;margin:8px 0;transition:.25s}.card:hover{box-shadow:0 0 22px #22e6ff55;transform:translateY(-3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.sel{outline:3px solid var(--y);box-shadow:0 0 24px var(--y)}
+.menu{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:5vh}.menu .btn{width:min(320px,90%);font-size:16px}
+.kart{font-size:70px;animation:bob 1.4s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+canvas.gr{width:100%;max-width:700px;border-radius:12px;border:1px solid #3b6bff}.stat{height:8px;border-radius:4px;background:#0006;margin:2px 0 6px}.stat i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c),var(--m))}
+b.k{color:var(--y)}.fm{font-family:Orbitron;color:var(--y);background:#0006;padding:6px 10px;border-radius:8px;display:inline-block;margin:3px 0}
+textarea{width:100%;background:#0b0b2a;color:#fff;border:1px solid #3b6bff;border-radius:10px;padding:8px;font:inherit}
+#race{position:fixed;inset:0;background:#05051a;z-index:5;padding:0;max-width:none}#race.on{display:block}#cv{width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;font:800 13px Orbitron}.hud span{background:#0a0a2acc;border:1px solid var(--c);border-radius:10px;padding:6px 10px}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000a;padding:12px;z-index:9}.ov.on{display:flex}.box{background:#12123a;border:2px solid var(--c);border-radius:20px;padding:18px;max-width:560px;width:100%;box-shadow:0 0 40px #22e6ff55;max-height:96vh;overflow:auto}
+#qb{counter-reset:o}.opt::before{counter-increment:o;content:counter(o,upper-alpha) '. ';color:var(--y);font-weight:800}.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;background:#1d1d4a;color:#fff;border:1px solid #3b6bff;font:inherit;cursor:pointer}.opt:hover{border-color:var(--y)}.opt.ok{background:#0a7a3a}.opt.no{background:#8a1030}
+.tb{height:8px;background:#0006;border-radius:4px}.tb i{display:block;height:100%;background:linear-gradient(90deg,var(--y),var(--m));width:100%}
+#ctl{display:none;position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:10px;right:10px;justify-content:space-between;pointer-events:none}#ctl div{display:flex;gap:10px;pointer-events:auto}
+#ctl button{width:70px;height:70px;border-radius:50%;border:2px solid var(--c);background:#0a0a2acc;color:#fff;font-size:24px;touch-action:none;user-select:none}
+@media(pointer:coarse){#ctl{display:flex}}#cd{font:800 90px Orbitron;color:var(--y);text-shadow:0 0 30px var(--m)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--y);color:#111;padding:10px 18px;border-radius:14px;font:800 14px Orbitron;z-index:99}
+.rb button{margin:3px;padding:6px 10px;border-radius:10px;border:1px solid #3b6bff;background:#1d1d4a;color:#fff;font:inherit;cursor:pointer}.rb .on{background:var(--m)}
+</style></head><body>
+<div id="menu" class="scr on"><div class="menu"><div class="kart">🏎️</div><h1>TRIGONOMI KART</h1><h3 style="color:var(--m);margin:0 0 16px">BALAPAN PERIODIK</h3>
+<button class="btn" onclick="show('char')">▶ MAIN GAME</button><button class="btn g" onclick="show('obj')">🎯 TUJUAN PEMBELAJARAN</button><button class="btn g" onclick="show('garage')">🔧 GARASI TRIGONOMETRI</button><button class="btn g" onclick="show('refl')">📝 REFLEKSI</button><button class="btn g" onclick="show('prog')">🏆 PROGRES & PRESTASI</button><button class="btn g" onclick="show('set')">⚙ PENGATURAN</button></div></div>
+
+<div id="obj" class="scr"><h2>🎯 Tujuan Pembelajaran</h2><p>Setelah bermain, kamu mampu:</p><div class="grid" id="objg"></div><button class="btn g" onclick="show('menu')">⬅ MENU</button><button class="btn" onclick="show('garage')">KE GARAGE ➜</button></div>
+
+<div id="garage" class="scr"><h2>🔧 Garasi Trigonometri</h2><div class="card" id="gc"></div><button class="btn g" onclick="gp(-1)">◀ SEBELUMNYA</button><button class="btn" onclick="gp(1)" id="gn">BERIKUTNYA ▶</button><button class="btn g" onclick="show('menu')">MENU</button></div>
+
+<div id="char" class="scr"><h2>1. Pilih Pembalap</h2><div class="grid" id="chg"></div><button class="btn g" onclick="show('menu')">⬅ MENU</button><button class="btn" onclick="show('track')">LANJUT: PILIH LINTASAN ➜</button></div>
+
+<div id="track" class="scr"><h2>2. Pilih Lintasan</h2><div class="grid" id="trg"></div><p>Tingkat kesulitan:</p><div id="dfg"></div><button class="btn g" onclick="show('char')">⬅ KEMBALI</button><button class="btn" onclick="startRace()">🏁 MULAI BALAPAN</button></div>
+
+<div id="race" class="scr"><canvas id="cv"></canvas>
+<div class="hud"><span id="hp">POSISI 1/4</span><span id="hl">PUTARAN 1/2</span><span id="hs">0 km/h</span><span id="ht">0:00</span><span id="hc">🪙 0</span><span id="hr">⭐ 0</span><span id="hw"></span><span style="pointer-events:auto;cursor:pointer" onclick="pause(1)">⏸</span></div>
+<div id="ctl"><div><button id="bl">◀</button><button id="br">▶</button></div><div><button id="bb">⛔</button><button id="bg">🚀</button></div></div>
+<div class="ov" id="ovq"><div class="box" id="qb"></div></div>
+<div class="ov" id="ovp"><div class="box" style="text-align:center"><h2>⏸ JEDA</h2><button class="btn" onclick="pause(0)">LANJUTKAN</button><button class="btn g" onclick="startRace()">ULANGI</button><button class="btn g" onclick="quit()">MENU UTAMA</button></div></div>
+<div class="ov on" id="ovc"><div id="cd">3</div></div></div>
+
+<div id="res" class="scr"><h2>🏁 Hasil Balapan</h2><div class="card" id="rb" style="text-align:center"></div><button class="btn" onclick="startRace()">BALAP LAGI</button><button class="btn g" onclick="show('track')">PILIH LINTASAN</button><button class="btn g" onclick="show('menu')">KEMBALI KE MENU</button><button class="btn" onclick="show('refl')">REFLEKSI ➜</button></div>
+
+<div id="refl" class="scr"><h2>📝 Refleksi Setelah Balapan</h2><div id="rf"></div></div>
+<div id="prog" class="scr"><h2>🏆 Progres & Prestasi</h2><div id="pg"></div><button class="btn g" onclick="show('menu')">⬅ MENU</button></div>
+<div id="set" class="scr"><h2>⚙ Pengaturan</h2><div class="card"><label><input type="checkbox" id="sn" onchange="stg()"> Efek suara</label><br><label><input type="checkbox" id="mu" onchange="stg()"> Musik latar</label><br><label>Volume <input type="range" id="vo" min="0" max="1" step=".05" oninput="stg()"></label><br><button class="btn g" onclick="if(confirm('Hapus semua data?')){localStorage.removeItem('tkart');location.reload()}">HAPUS DATA</button></div><button class="btn g" onclick="show('menu')">⬅ MENU</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=Math.random,PI=Math.PI;
+let S={ach:{},done:{},mat:{},ok:0,tot:0,hi:[],st:{snd:1,mus:0,vol:.6},refl:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem('tkart')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tkart',JSON.stringify(S))}catch(e){}};
+let AC;function beep(f,d=.12,t='square',v=1,f2){if(!S.st.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.15*v*S.st.vol,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+d)}catch(e){}}
+const sfx={coin:()=>{beep(880,.08);setTimeout(()=>beep(1320,.12),70)},ok:()=>[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.15,'triangle'),i*90)),bad:()=>beep(220,.4,'sawtooth',1,90),win:()=>[523,659,784,1046,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle'),i*130)),box:()=>beep(400,.2,'square',1,900),hit:()=>beep(120,.2,'sawtooth')};
+let mt,mi=0;const mel=[262,330,392,330,294,370,440,370];function music(){clearInterval(mt);if(S.st.mus)mt=setInterval(()=>beep(mel[mi++%8]/2,.25,'triangle',.5),300)}
+function stg(){S.st={snd:$('#sn').checked?1:0,mus:$('#mu').checked?1:0,vol:+$('#vo').value};music();save()}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+function show(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0);if(id=='garage')gp(0);if(id=='prog')renderProg();if(id=='refl')renderRefl();if(id=='set'){$('#sn').checked=!!S.st.snd;$('#mu').checked=!!S.st.mus;$('#vo').value=S.st.vol}}
+function ach(k,n){if(!S.ach[k]){S.ach[k]=1;toast('🏅 Pencapaian: '+n);save()}}
+
+// ---- Tujuan
+['📚 Memahami pengertian fungsi periodik','📏 Mengidentifikasi periode & amplitudo sinus dan cosinus','🌊 Memahami bentuk dasar grafik sinus','〰️ Memahami bentuk dasar grafik cosinus','⚡ Memahami karakteristik grafik tangen','🔍 Membedakan grafik sinus, cosinus, dan tangen','🏎️ Menghubungkan persamaan fungsi dengan bentuk lintasan'].forEach((t,i)=>$('#objg').insertAdjacentHTML('beforeend',`<div class="card" style="animation:in .5s ${i*.08}s backwards"><div style="font-size:30px">${t.slice(0,2)}</div>${t.slice(2)}</div>`));
+
+// ---- Garage
+const PG=[
+{t:'A. Fungsi Periodik',k:'sin',p:1,h:`Fungsi f disebut <b class=k>periodik</b> jika ada T&gt;0 sehingga <div class=fm>f(x + T) = f(x)</div> untuk semua x. T terkecil disebut <b class=k>periode</b>. <b class=k>Amplitudo</b> = ½ (nilai maks − nilai min).<br>• sin &amp; cos dasar: periode <b>2π = 360°</b><br>• tan dasar: periode <b>π = 180°</b><br>Dari grafik: bentuk gelombang berulang tiap 360° (garis kuning = satu periode).`,ex:'Tentukan periode &amp; amplitudo y = 3 sin(2x).<br>Amplitudo = |3| = 3. Periode = 2π/2 = π.'},
+{t:'B. Grafik y = sin(x)',k:'sin',h:`Bentuk: gelombang mulus yang <b>dimulai dari (0,0)</b> lalu naik.<br>• Maksimum = 1 (di 90°), minimum = −1 (di 270°)<br>• Amplitudo = 1, periode = 360° (2π)<br>• Titik penting: (0°,0), (90°,1), (180°,0), (270°,−1), (360°,0)<br>Geser slider untuk melihat nilai sin x.`,ex:'Tentukan sin 150°.<br>sin 150° = sin(180° − 150°) = sin 30° = ½.'},
+{t:'C. Grafik y = cos(x)',k:'cos',h:`Bentuk: gelombang yang <b>dimulai dari titik maksimum (0,1)</b>.<br>• Maksimum 1 (di 0° &amp; 360°), minimum −1 (di 180°)<br>• Amplitudo = 1, periode = 360°<br>• Titik penting: (0°,1), (90°,0), (180°,−1), (270°,0), (360°,1)<br>• <b class=k>Beda dengan sinus:</b> sinus mulai di 0, cosinus mulai di 1. cos x = sin(x + 90°), yaitu sinus digeser 90° ke kiri.`,ex:'Tentukan cos 120°.<br>cos 120° = −cos 60° = −½.'},
+{t:'D. Grafik y = tan(x)',k:'tan',h:`Bentuk: lengkung naik yang terputus-putus, tan x = sin x / cos x.<br>• Periode = <b>π (180°)</b><br>• Titik nol: 0°, 180°, 360°, …<br>• <b class=k>Asimtot vertikal</b>: x = 90° + k·180° (garis putus-putus merah)<br>• Tak terdefinisi saat cos x = 0 (pembagian dengan nol)<br>• Tidak punya nilai maks/min (nilai menuju ±∞)`,ex:'Tentukan tan 135°.<br>tan 135° = tan(135° − 180°) = tan(−45°) = −1.'}];
+let gi=0;
+function gp(d){gi=Math.max(0,Math.min(3,gi+d));const p=PG[gi];S.mat[gi]=1;save();$('#gn').style.display=gi==3?'none':'';
+$('#gc').innerHTML=`<h3>${p.t}</h3><p>${p.h}</p><canvas class="gr" id="g1" width="700" height="300"></canvas><div>Geser x: <input type="range" id="xs" min="-270" max="270" step="5" value="0" style="width:60%"> <b id="xv" class="k"></b></div><div class="card" style="border-color:var(--y)"><b class="k">Contoh soal:</b><br>${p.ex}</div>`;
+const dr=()=>graph($('#g1'),p.k,+$('#xs').value,p.p);$('#xs').oninput=dr;dr()}
+function fx(k,r){return k=='sin'?Math.sin(r):k=='cos'?Math.cos(r):Math.tan(r)}
+function graph(cv,k,xd,per){const c=cv.getContext('2d'),W=cv.width,H=cv.height,Rg=k=='tan'?270:360,sx=(W/2-20)/Rg,cx=W/2,cy=H/2,sy=k=='tan'?H/8:H/2.6;
+c.fillStyle='#0b0b25';c.fillRect(0,0,W,H);c.font='12px sans-serif';c.textAlign='center';
+for(let d=-Rg;d<=Rg;d+=90){c.strokeStyle=d?'#2a2a60':'#8af';c.beginPath();c.moveTo(cx+d*sx,0);c.lineTo(cx+d*sx,H);c.stroke();c.fillStyle='#9ab';c.fillText(d+'°',cx+d*sx,cy+14)}
+for(let v=-3;v<=3;v++){c.strokeStyle=v?'#2a2a60':'#8af';c.beginPath();c.moveTo(0,cy-v*sy);c.lineTo(W,cy-v*sy);c.stroke();if(v&&(k!='tan'||1)&&Math.abs(v)<=(k=='tan'?3:1)){c.fillStyle='#9ab';c.fillText(v,cx-12,cy-v*sy-3)}}
+if(k=='tan'){c.strokeStyle='#f45';c.setLineDash([6,5]);for(let a=-270;a<=270;a+=180){if(Math.abs(a)>Rg)continue;c.beginPath();c.moveTo(cx+(a-90*0)*sx,0);c.lineTo(cx+a*sx,H);c.stroke()}c.setLineDash([])}
+if(k=='tan'){c.strokeStyle='#f45';c.setLineDash([6,5]);[-270,-90,90,270].forEach(a=>{c.beginPath();c.moveTo(cx+a*sx,0);c.lineTo(cx+a*sx,H);c.stroke()});c.setLineDash([])}
+c.strokeStyle=k=='sin'?'#22e6ff':k=='cos'?'#ff3df2':'#ffd93d';c.lineWidth=3;c.shadowColor=c.strokeStyle;c.shadowBlur=10;c.beginPath();let pen=0;
+for(let px=0;px<=W;px++){const d=(px-cx)/sx,y=fx(k,d*PI/180);if(Math.abs(y)>3.3||isNaN(y)){pen=0;continue}pen?c.lineTo(px,cy-y*sy):c.moveTo(px,cy-y*sy);pen=1}c.stroke();c.shadowBlur=0;c.lineWidth=1;
+if(per){c.strokeStyle='#ffd93d';c.lineWidth=3;c.beginPath();c.moveTo(cx,cy+sy*1.25);c.lineTo(cx+360*sx,cy+sy*1.25);c.stroke();c.fillStyle='#ffd93d';c.fillText('T = 2π = 360°',cx+180*sx,cy+sy*1.25+16);c.lineWidth=1}
+if(k!='tan')for(let d=0;d<=360;d+=90){c.fillStyle='#fff';c.beginPath();c.arc(cx+d*sx,cy-fx(k,d*PI/180)*sy,4,0,7);c.fill()}
+const v=fx(k,xd*PI/180),und=k=='tan'&&Math.abs(Math.cos(xd*PI/180))<1e-9;if(!und){c.fillStyle='#fff';c.beginPath();c.arc(cx+xd*sx,cy-Math.max(-3.3,Math.min(3.3,v))*sy,7,0,7);c.fill()}
+$('#xv').textContent=`x = ${xd}° → ${k}(x) = ${und?'tidak terdefinisi':v.toFixed(3)}`}
+
+// ---- Karakter & lintasan
+const CH=[{n:'VOLTA',e:'🤖',c:'#22e6ff',s:8,a:6,h:6},{n:'NOVA',e:'🦊',c:'#ff3df2',s:6,a:8,h:7},{n:'BLAZE',e:'🐲',c:'#ffd93d',s:7,a:6,h:8},{n:'PIXEL',e:'🐧',c:'#6bff6b',s:5,a:9,h:9}];
+let ci=0,ti='sin',df=1;
+const kartSVG=(c,e)=>`<svg viewBox="0 0 120 70" width="120"><rect x="10" y="12" width="22" height="14" rx="4" fill="#111"/><rect x="10" y="44" width="22" height="14" rx="4" fill="#111"/><rect x="82" y="12" width="22" height="14" rx="4" fill="#111"/><rect x="82" y="44" width="22" height="14" rx="4" fill="#111"/><rect x="6" y="20" width="100" height="30" rx="12" fill="${c}"/><rect x="84" y="26" width="16" height="18" rx="4" fill="#fff6"/><text x="48" y="45" font-size="28" text-anchor="middle">${e}</text></svg>`;
+function renderChars(){$('#chg').innerHTML=CH.map((k,i)=>`<div class="card ${i==ci?'sel':''}" onclick="ci=${i};renderChars()" style="cursor:pointer;text-align:center">${kartSVG(k.c,k.e)}<h3 style="color:${k.c};margin:4px">${k.n}</h3>${[['Kecepatan',k.s],['Akselerasi',k.a],['Handling',k.h]].map(x=>`<div style="text-align:left;font-size:14px">${x[0]}</div><div class="stat"><i style="width:${x[1]*10}%"></i></div>`).join('')}</div>`).join('')}
+const TR={sin:{n:'LINTASAN SINUS',c:'#22e6ff',c2:'#3b6bff',fy:x=>-Math.sin(x)*150,d:'y = sin x — gelombang mulus naik-turun'},cos:{n:'LINTASAN COSINUS',c:'#ff3df2',c2:'#8a3bff',fy:x=>-Math.cos(x)*150,d:'y = cos x — start dari puncak'},tan:{n:'LINTASAN TANGEN',c:'#ffd93d',c2:'#ff7a3d',fy:x=>-Math.max(-170,Math.min(170,Math.tan(x)*40)),d:'y = tan x — tanjakan tajam & asimtot'}};
+const DF=['MUDAH','SEDANG','SULIT'];
+function build(k){const U=110,L=6*PI,D=620,fy=TR[k].fy,raw=[],n=950;for(let i=0;i<=n;i++){const x=L*i/n;raw.push([x*U,fy(x)])}
+const y1=fy(L),y2=D+fy(L),cy=(y1+y2)/2,r=(y2-y1)/2;for(let a=-PI/2;a<=PI/2;a+=.1)raw.push([L*U+r*Math.cos(a),cy+r*Math.sin(a)]);
+for(let i=n;i>=0;i--){const x=L*i/n;raw.push([x*U,D+fy(x)])}for(let a=PI/2;a<=PI*1.5;a+=.1)raw.push([r*Math.cos(a),cy+r*Math.sin(a)]);
+const out=[];let acc=0,p=raw[0];out.push(p);for(let i=1;i<=raw.length;i++){const q=raw[i%raw.length];let dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);while(acc+d>=10){const t=(10-acc)/d;p=[p[0]+dx*t,p[1]+dy*t];out.push(p);dx=q[0]-p[0];dy=q[1]-p[1];d=Math.hypot(dx,dy);acc=0}acc+=d;p=q}
+return{pts:out,U,D,L}}
+function renderTracks(){$('#trg').innerHTML=Object.keys(TR).map(k=>`<div class="card ${k==ti?'sel':''}" onclick="ti='${k}';renderTracks()" style="cursor:pointer;border-color:${TR[k].c}"><h3 style="color:${TR[k].c};margin:0">${TR[k].n}</h3><small>${TR[k].d}</small><canvas width="260" height="130" data-k="${k}" style="width:100%"></canvas></div>`).join('');
+$$('#trg canvas').forEach(cv=>{const t=build(cv.dataset.k).pts,c=cv.getContext('2d'),bx=[Math.min(...t.map(p=>p[0])),Math.max(...t.map(p=>p[0])),Math.min(...t.map(p=>p[1])),Math.max(...t.map(p=>p[1]))],s=Math.min(240/(bx[1]-bx[0]),110/(bx[3]-bx[2]));c.strokeStyle=TR[cv.dataset.k].c;c.lineWidth=3;c.shadowColor=c.strokeStyle;c.shadowBlur=8;c.beginPath();t.forEach((p,i)=>{const X=10+(p[0]-bx[0])*s,Y=10+(p[1]-bx[2])*s;i?c.lineTo(X,Y):c.moveTo(X,Y)});c.closePath();c.stroke()});
+$('#dfg').innerHTML=DF.map((d,i)=>`<button class="btn ${i==df?'':'g'}" onclick="df=${i};renderTracks()">${d}</button>`).join('')}
+renderChars();renderTracks();
+
+// ---- Bank soal
+const Q={
+sin:[[1,'Berapakah periode fungsi y = sin(x)?','2π (360°)',['π (180°)','4π','π/2'],'Sinus berulang setiap satu putaran penuh = 2π.'],[1,'Berapakah nilai maksimum y = sin(x)?','1',['0','−1','2'],'Nilai sinus berada pada [−1, 1].'],[1,'Berapakah nilai sin(90°)?','1',['0','−1','½'],'Di 90° gelombang sinus berada di puncak = 1.'],[2,'Pada x berapa grafik sinus pertama kali mencapai minimum setelah x = 0?','270° (3π/2)',['90°','180°','360°'],'Minimum −1 pertama di 270°.'],[2,'Amplitudo fungsi y = 3 sin(x) adalah …','3',['1','6','⅓'],'Amplitudo = |koefisien| = 3.'],[3,'Periode fungsi y = sin(2x) adalah …','π (180°)',['2π','π/2','4π'],'Periode = 2π / 2 = π.'],[3,'Nilai sin(210°) adalah …','−½',['½','−√3/2','√3/2'],'210° di kuadran III: sin 210° = −sin 30° = −½.'],[2,'Grafik y = sin x memotong sumbu-x pertama kali (x &gt; 0) di …','180°',['90°','270°','360°'],'sin 180° = 0, itu titik nol pertama setelah x = 0.']],
+cos:[[1,'Berapakah periode fungsi y = cos(x)?','2π (360°)',['π','4π','π/2'],'Kosinus berulang tiap 2π.'],[1,'Berapakah nilai cos(0°)?','1',['0','−1','½'],'Grafik cosinus dimulai dari titik maksimum (0,1).'],[2,'Di mana grafik cosinus mencapai minimum dalam satu periode (0°–360°)?','180°',['90°','270°','360°'],'cos 180° = −1 adalah nilai minimum.'],[1,'Apa perbedaan titik awal grafik sinus dan cosinus?','Sinus mulai di (0,0), cosinus mulai di (0,1)',['Keduanya mulai di (0,0)','Sinus mulai di (0,1), cosinus di (0,0)','Keduanya mulai di (0,−1)'],'sin 0° = 0 sedangkan cos 0° = 1.'],[2,'Nilai cos(60°) adalah …','½',['√3/2','0','−½'],'cos 60° = ½.'],[2,'Nilai minimum y = 2 cos(x) adalah …','−2',['−1','0','−4'],'Min = −|amplitudo| = −2.'],[3,'Periode y = cos(x/2) adalah …','4π',['π','2π','π/2'],'Periode = 2π / (½) = 4π.'],[2,'Nilai x (x &gt; 0) pertama yang membuat cos x = 0 adalah …','90°',['0°','180°','270°'],'Grafik pertama memotong sumbu-x di 90°.']],
+tan:[[1,'Berapakah periode fungsi y = tan(x)?','π (180°)',['2π','π/2','4π'],'Tangen berulang tiap π, bukan 2π.'],[1,'Berapakah nilai tan(45°)?','1',['0','√3','½'],'sin 45° = cos 45°, sehingga tan 45° = 1.'],[2,'Di manakah asimtot vertikal pertama y = tan x pada interval positif?','x = 90° (π/2)',['x = 45°','x = 180°','x = 360°'],'Di 90°, cos x = 0 sehingga tan x tak terdefinisi.'],[2,'Mengapa fungsi tangen tidak terdefinisi pada sudut tertentu?','Karena tan x = sin x / cos x dan cos x = 0',['Karena sin x = 0','Karena nilainya negatif','Karena periodenya π'],'Pembagian dengan nol terjadi saat cos x = 0.'],[1,'Berapakah nilai tan(0°)?','0',['1','tak terdefinisi','−1'],'tan 0° = sin 0° / cos 0° = 0/1 = 0.'],[3,'Periode fungsi y = tan(2x) adalah …','π/2 (90°)',['π','2π','π/4'],'Periode = π / 2.'],[2,'Nilai tan(60°) adalah …','√3',['1','√3/3','½'],'tan 60° = (√3/2) / (½) = √3.'],[3,'Titik nol y = tan x pada interval 0° ≤ x ≤ 360° adalah …','0°, 180°, 360°',['90°, 270°','0°, 90°, 180°','45°, 225°'],'tan x = 0 saat sin x = 0.']]};
+const EX={sin:['π/4','½','√2/2','0°','9','π/4','−1','45°'],cos:['3π','√2/2','0°','Tidak ada perbedaan, grafiknya sama persis','1','2','8π','45°'],tan:['π/4','−1','x = 270°','Karena grafiknya selalu naik','½','3π/2','√3/2','0° dan 360° saja']};
+const shuf=a=>a.map(v=>[R(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+// ---- Balapan
+let G=null,keys={},raf;const cv=$('#cv'),cx=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rsz);
+const nrm=(pts,i)=>{const a=pts[i%pts.length],b=pts[(i+1)%pts.length],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/d,(b[0]-a[0])/d]};
+function mk(i,ch,pl,N,pts){const idx=60-i*8,p=pts[idx],n=nrm(pts,idx),lo=i%2?-34:34,q=pts[idx+1];return{pl,x:p[0]+n[0]*lo,y:p[1]+n[1]*lo,a:Math.atan2(q[1]-p[1],q[0]-p[0]),v:0,idx,laps:0,col:ch.c,e:ch.e,n:ch.n,mx:330+ch.s*18,ac:200+ch.a*40,hd:1.6+ch.h*.12,lo:lo*.8,fin:0,bs:0,rk:0,sl:0,sh:0,rc:0}}
+function startRace(){show('race');rsz();const T=build(ti),pts=T.pts,N=pts.length,P=new Path2D();pts.forEach((p,i)=>i?P.lineTo(p[0],p[1]):P.moveTo(p[0],p[1]));P.closePath();
+const oth=shuf(CH.filter((_,i)=>i!=ci)),sk=[.8,.9,.97][df];
+const cars=[mk(3,CH[ci],1,N,pts),...oth.map((c,i)=>{const k=mk(i,c,0,N,pts);k.sk=sk*(.95+R()*.08);return k})];
+const bx=[],co=[],cn=[];for(let i=0;i<8;i++){const ix=Math.floor(N*(i+.5)/8),n=nrm(pts,ix),l=(R()-.5)*70;bx.push({x:pts[ix][0]+n[0]*l,y:pts[ix][1]+n[1]*l,on:1})}
+for(let g=0;g<6;g++)for(let j=0;j<5;j++){const ix=Math.floor(N*(g+.25)/6)+j*7,n=nrm(pts,ix),q=pts[ix%N];co.push({x:q[0]+n[0]*(g%2?-25:25),y:q[1]+n[1]*(g%2?-25:25),on:1})}
+for(let i=0;i<6;i++){const ix=Math.floor(N*(i+.7)/6)+R()*30|0,n=nrm(pts,ix),q=pts[ix%N],l=(R()-.5)*80;cn.push({x:q[0]+n[0]*l,y:q[1]+n[1]*l})}
+G={T,pts,N,P,cars,bx,co,cn,laps:df==2?3:2,t:0,st:'cd',cdt:3.99,sc:0,coins:0,ok:0,no:0,pu:0,used:{},fx:{},par:[],skid:[],cam:[cars[0].x,cars[0].y],hw:70,pi:60,lastpos:1};
+$('#ovc').classList.add('on');$('#ovq').classList.remove('on');$('#ovp').classList.remove('on');cancelAnimationFrame(raf);let lt=performance.now();
+const loop=n=>{const dt=Math.min(.05,(n-lt)/1000);lt=n;step(dt);draw();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+function near(c,pts,N){let b=1e9,bi=c.idx;for(let j=-30;j<=30;j++){const i=(c.idx+j+N)%N,d=(pts[i][0]-c.x)**2+(pts[i][1]-c.y)**2;if(d<b){b=d;bi=i}}const o=c.idx;c.idx=bi;if(o>N*.75&&bi<N*.25){c.laps++;return 1}if(o<N*.25&&bi>N*.75)c.laps--;c.dist=Math.sqrt(b);return 0}
+function step(dt){const g=G;if(g.st=='cd'){g.cdt-=dt;const n=Math.ceil(g.cdt);$('#cd').textContent=n>0?n:'GAS!';if(g.cdt<=-.6){g.st='run';$('#ovc').classList.remove('on')}else if(g.cdt<=0)g.st='run0';if(g.st=='run0'){g.st='run';setTimeout(()=>$('#ovc').classList.remove('on'),600)}else return}
+if(g.st!='run')return;g.t+=dt;const p=g.cars[0];
+for(const k in g.fx)if((g.fx[k]-=dt)<=0)delete g.fx[k];
+for(const c of g.cars){if(c.fin&&!c.pl){c.v*=.98}const lap=near(c,g.pts,g.N);if(!c.dist)c.dist=0;
+let mx=c.mx;
+if(c.pl){const L=keys.ArrowLeft||keys.a||keys.vl,Rr=keys.ArrowRight||keys.d||keys.vr,Gs=keys.ArrowUp||keys.w||keys.vg,B=keys.ArrowDown||keys.s||keys.vb;
+if(g.fx.sp)mx*=1.35;if(g.fx.ro)mx*=1.8;if(c.dist>g.hw)mx*=.45;
+if(Gs&&!c.fin)c.v+=c.ac*(g.fx.ro?2:1)*dt;else c.v-=90*dt;if(B)c.v-=(c.v>0?520:200)*dt;c.v=Math.max(-90,Math.min(mx,c.v));if(c.v>mx)c.v-=300*dt;
+const sd=(Rr?1:0)-(L?1:0);c.a+=sd*c.hd*dt*Math.min(1,Math.abs(c.v)/140)*(c.v>=0?1:-1);
+if(sd&&c.v>c.mx*.7){g.par.push({x:c.x-Math.cos(c.a)*14,y:c.y-Math.sin(c.a)*14,vx:(R()-.5)*60,vy:(R()-.5)*60,l:.5,c:'#ffd93d'});g.skid.push([c.x,c.y]);if(g.skid.length>300)g.skid.shift()}
+if(g.fx.ro||g.fx.sp)g.par.push({x:c.x-Math.cos(c.a)*16,y:c.y-Math.sin(c.a)*16,vx:-Math.cos(c.a)*100,vy:-Math.sin(c.a)*100,l:.4,c:g.fx.ro?'#ff3df2':'#22e6ff'})}
+else{const tg=g.pts[(c.idx+16)%g.N],n=nrm(g.pts,c.idx+16),tx=tg[0]+n[0]*c.lo,ty=tg[1]+n[1]*c.lo;let df2=Math.atan2(ty-c.y,tx-c.x)-c.a;df2=Math.atan2(Math.sin(df2),Math.cos(df2));c.a+=Math.max(-3*dt,Math.min(3*dt,df2*4*dt*3));const tv=c.fin?0:440*c.sk*(g.slow>0?.55:1)*(Math.abs(df2)>.5?.7:1);c.v+=(tv-c.v)*Math.min(1,1.5*dt)}
+c.x+=Math.cos(c.a)*c.v*dt;c.y+=Math.sin(c.a)*c.v*dt;
+{let b=1e9,bi=c.idx;for(let j=-30;j<=30;j++){const i=(c.idx+j+g.N)%g.N,d=(g.pts[i][0]-c.x)**2+(g.pts[i][1]-c.y)**2;if(d<b){b=d;bi=i}}const d=Math.sqrt(b),lim=g.hw-9;if(d>lim){const q=g.pts[bi],k=lim/d;c.x=q[0]+(c.x-q[0])*k;c.y=q[1]+(c.y-q[1])*k;c.v*=.97;c.dist=0;if(c.pl&&c.v>150&&R()<.5)g.par.push({x:c.x,y:c.y,vx:(R()-.5)*120,vy:(R()-.5)*120,l:.4,c:'#fff'})}}
+if(lap){if(c.pl){g.sc+=50;g.bx.forEach(b=>b.on=1);g.co.forEach(b=>b.on=1);sfx.coin()}if(c.laps>=g.laps&&!c.fin){c.fin=1;c.ft=g.t;if(c.pl)endRace()}}
+c.prog=c.fin?1e9-c.ft:c.laps*g.N+c.idx}
+if(g.slow>0)g.slow-=dt;
+for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const a=g.cars[i],b=g.cars[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<30&&d>0){const f=(30-d)/2/d;a.x+=(a.x-b.x)*f;a.y+=(a.y-b.y)*f;b.x-=(a.x-b.x)*f;b.y-=(a.y-b.y)*f}}
+for(const b of g.co)if(b.on&&Math.hypot(b.x-p.x,b.y-p.y)<24){b.on=0;g.coins++;g.sc+=10;sfx.coin()}
+for(const c of g.cn)if(Math.hypot(c.x-p.x,c.y-p.y)<20&&!g.fx.hit){g.fx.hit=1;if(g.fx.sh){delete g.fx.sh;toast('🛡 Perisai menahan rintangan!')}else{p.v*=.35;sfx.hit()}}
+for(const b of g.bx)if(b.on&&Math.hypot(b.x-p.x,b.y-p.y)<28){b.on=0;sfx.box();ask();break}
+const rk=[...g.cars].sort((a,b)=>b.prog-a.prog).indexOf(p)+1;g.rank=rk;
+$('#hp').textContent=`POSISI ${rk}/4`;$('#hl').textContent=`PUTARAN ${Math.min(p.laps+1,g.laps)}/${g.laps}`;$('#hs').textContent=Math.max(0,Math.round(p.v*.3))+' km/h';$('#ht').textContent=Math.floor(g.t/60)+':'+('0'+Math.floor(g.t%60)).slice(-2);$('#hc').textContent='🪙 '+g.coins;$('#hr').textContent='⭐ '+g.sc;$('#hw').textContent=[g.fx.sp?'🚀':'',g.fx.ro?'🔥':'',g.fx.sh?'🛡':'',g.slow>0?'⚡→AI':''].join(' ');$('#hw').style.display=$('#hw').textContent.trim()?'':'none'}
+function draw(){const g=G,c=cx,W=cv.width,H=cv.height,sc=Math.max(.5,Math.min(W,H)/780),p=g.cars[0],T=g.T,U=T.U;
+g.cam[0]+=(p.x-g.cam[0])*.12;g.cam[1]+=(p.y-g.cam[1])*.12;c.setTransform(1,0,0,1,0,0);c.fillStyle='#05051a';c.fillRect(0,0,W,H);c.setTransform(sc,0,0,sc,W/2-g.cam[0]*sc,H/2-g.cam[1]*sc);
+const vx=g.cam[0]-W/2/sc,vy=g.cam[1]-H/2/sc,vw=W/sc,vh=H/sc,col=TR[ti].c;c.lineWidth=1;c.strokeStyle='#15153f';c.beginPath();for(let x=Math.floor(vx/110)*110;x<vx+vw;x+=110){c.moveTo(x,vy);c.lineTo(x,vy+vh)}for(let y=Math.floor(vy/110)*110;y<vy+vh;y+=110){c.moveTo(vx,y);c.lineTo(vx+vw,y)}c.stroke();
+c.strokeStyle='#3b6bff55';c.fillStyle='#8ab';c.font='bold 14px Orbitron';c.textAlign='center';[0,T.D].forEach(y0=>{c.beginPath();c.moveTo(-200,y0);c.lineTo(T.L*U+200,y0);c.stroke();for(let d=0;d<=1080;d+=90)c.fillText(d+'°',d*PI/180*U,y0+(y0?-8:18))});
+if(ti=='tan'){c.strokeStyle='#ff4455';c.fillStyle='#ff4455';c.setLineDash([10,8]);c.lineWidth=2;for(let k=0;k<6;k++){const x=(PI/2+k*PI)*U;[0,T.D].forEach(y0=>{c.beginPath();c.moveTo(x,y0-230);c.lineTo(x,y0+230);c.stroke();c.fillText('ASIMTOT '+(90+k*180)+'°',x,y0-240)})}c.setLineDash([])}
+c.lineJoin='round';c.lineCap='round';c.shadowColor=col;c.shadowBlur=24;c.strokeStyle=col;c.lineWidth=g.hw*2+14;c.stroke(g.P);c.shadowBlur=0;c.lineCap='butt';c.lineWidth=g.hw*2+14;c.strokeStyle='#fff';c.setLineDash([14,14]);c.stroke(g.P);c.strokeStyle='#ff3d5a';c.lineDashOffset=14;c.stroke(g.P);c.setLineDash([]);c.lineDashOffset=0;c.lineCap='round';c.strokeStyle='#1b1b3c';c.lineWidth=g.hw*2;c.stroke(g.P);c.strokeStyle='#fff3';c.lineWidth=3;c.setLineDash([18,18]);c.stroke(g.P);c.setLineDash([]);
+const s0=g.pts[0],n0=nrm(g.pts,0);c.save();c.translate(s0[0],s0[1]);c.rotate(Math.atan2(n0[1],n0[0]));for(let i=0;i<14;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#fff':'#111';c.fillRect(-g.hw+i*10,j*10-10,10,10)}c.fillStyle=col;c.font='bold 12px Orbitron';c.fillText('START / FINISH',0,-18);c.restore();
+c.strokeStyle='#0008';c.lineWidth=4;g.skid.forEach(s=>c.strokeRect(s[0],s[1],1,1));
+c.font='22px sans-serif';g.co.forEach(b=>{if(b.on){c.fillText('🪙',b.x,b.y+8)}});g.cn.forEach(b=>c.fillText('🔶',b.x,b.y+8));
+g.bx.forEach(b=>{if(!b.on)return;const w=Math.sin(g.t*4)*3;c.save();c.translate(b.x,b.y);c.rotate(g.t);c.shadowColor='#ffd93d';c.shadowBlur=16;c.fillStyle='#ffd93d';c.fillRect(-14-w,-14-w,28+2*w,28+2*w);c.restore();c.fillStyle='#111';c.font='bold 18px Orbitron';c.fillText('?',b.x,b.y+7)});
+[...g.cars].reverse().forEach(k=>{c.save();c.translate(k.x,k.y);c.rotate(k.a);c.fillStyle='#111';[[-11,-11],[-11,11],[9,-11],[9,11]].forEach(q=>c.fillRect(q[0]-5,q[1]-3,10,6));c.fillStyle=k.col;c.beginPath();c.roundRect(-16,-9,32,18,6);c.fill();c.fillStyle='#fff9';c.fillRect(8,-6,6,12);c.restore();c.font='15px sans-serif';c.fillText(k.e,k.x,k.y+5);if(k.pl){c.fillStyle='#fff';c.font='bold 10px Orbitron';c.fillText('KAMU',k.x,k.y-18);if(g.fx.sh){c.strokeStyle='#22e6ff';c.lineWidth=3;c.beginPath();c.arc(k.x,k.y,26,0,7);c.stroke()}}});
+g.par=g.par.filter(q=>(q.l-=.016)>0);g.par.forEach(q=>{q.x+=q.vx*.016;q.y+=q.vy*.016;c.globalAlpha=q.l*2;c.fillStyle=q.c;c.fillRect(q.x,q.y,5,5)});c.globalAlpha=1}
+// ---- Soal
+function ask(){const g=G;g.st='quiz';const pool=Q[ti].map((q,i)=>[q,i]).filter(x=>[[1,2],[1,2,3],[2,3]][df].includes(x[0][0]));let av=pool.filter(x=>!g.used[x[1]]);if(!av.length){g.used={};av=pool}const[q,id]=av[R()*av.length|0];g.used[id]=1;
+const ops=shuf([q[2],...q[3],EX[ti][id]]),tl=[20,15,12][df];let t=tl;$('#qb').innerHTML=`<h3 style="margin:0;color:var(--y)">🎁 KOTAK MISTERI · ${TR[ti].n}</h3><small>Tingkat soal: ${'★'.repeat(q[0])}</small><div class="tb"><i id="tbi"></i></div><p style="font-size:20px">${q[1]}</p>${ops.map(o=>`<button class="opt">${o}</button>`).join('')}<div id="fb"></div>`;$('#ovq').classList.add('on');
+const fin=(ans,btn)=>{clearInterval(iv);S.tot++;const ok=ans==q[2];$$('.opt').forEach(b=>{b.disabled=1;if(b.innerHTML==q[2])b.classList.add('ok')});if(btn&&!ok)btn.classList.add('no');let m;
+if(ok){g.ok++;S.ok++;g.sc+=100;sfx.ok();const fast=tl-t<=5,pk=fast&&q[0]<3&&R()<.6?'coin':q[0]==1?(R()<.5?'sp':'sh'):q[0]==2?['ro','sp','sh'][R()*3|0]:(R()<.5?'ro':'li');g.pu++;
+if(pk=='sp'){g.fx.sp=3.5;m='🚀 TURBO KECEPATAN!'}if(pk=='sh'){g.fx.sh=12;m='🛡 PERISAI!'}if(pk=='ro'){g.fx.ro=4;g.cars[0].v+=150;m='🔥 DORONGAN ROKET!'}if(pk=='coin'){g.coins+=5;g.sc+=50;m='🪙 BONUS KOIN +5!'}if(pk=='li'){g.slow=7;m='⚡ PETIR! Lawan melambat'}
+$('#fb').innerHTML=`<p style="color:#6bff9b"><b>BENAR! +100 poin</b><br>${m}</p>`}
+else{g.no++;sfx.bad();$('#fb').innerHTML=`<p style="color:#ff6b8b"><b>${ans==null?'Waktu habis!':'Kurang tepat.'}</b> Jawaban benar: <b>${q[2]}</b><br>${q[4]}</p>`}
+S.tot=S.tot;save();$('#fb').insertAdjacentHTML('beforeend','<button class="btn" id="go">LANJUTKAN BALAPAN ▶</button>');$('#go').onclick=()=>{$('#ovq').classList.remove('on');g.st='run'}};
+$$('.opt').forEach(b=>b.onclick=()=>fin(b.innerHTML,b));const iv=setInterval(()=>{t-=.1;$('#tbi').style.width=Math.max(0,t/tl*100)+'%';if(t<=0)fin(null)},100)}
+function pause(on){if(!G||G.st=='cd')return;if(on&&G.st=='run'){G.st='pause';$('#ovp').classList.add('on')}else if(!on&&G.st=='pause'){G.st='run';$('#ovp').classList.remove('on')}}
+function quit(){cancelAnimationFrame(raf);G=null;show('menu')}
+addEventListener('keydown',e=>{const k=e.key.length>1?e.key:e.key.toLowerCase();keys[k]=1;if(G&&(k=='Escape'||k=='p'))pause(G.st=='run'?1:0);if(G&&k.startsWith('Arrow'))e.preventDefault()});addEventListener('keyup',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=0});
+[['bl','vl'],['br','vr'],['bg','vg'],['bb','vb']].forEach(([b,k])=>{const e=$('#'+b);['pointerdown'].forEach(v=>e.addEventListener(v,x=>{x.preventDefault();keys[k]=1}));['pointerup','pointerleave','pointercancel'].forEach(v=>e.addEventListener(v,()=>keys[k]=0))});
+
+// ---- Hasil
+function endRace(){const g=G,p=g.cars[0];const rank=[...g.cars].sort((a,b)=>b.prog-a.prog).indexOf(p)+1;g.sc+=200;const sc=g.sc,tm=g.t,medal=rank==1?'🥇 EMAS':(rank==2||sc>=600)?'🥈 PERAK':'🥉 PERUNGGU';
+S.done[ti]=Math.max(S.done[ti]||0,rank==1?3:rank<=2?2:1);S.hi.push({n:CH[ci].n,s:sc,t:TR[ti].n,p:rank});S.hi.sort((a,b)=>b.s-a.s);S.hi=S.hi.slice(0,8);save();ach('f','Balapan Pertama');if(S.ok>=20)ach('mg','Jenius Matematika');if(g.ok>=3&&g.no==0)ach('pa','Jawaban Sempurna');if(S.done.sin&&S.done.cos&&S.done.tan)ach('tm','Master Trigonometri');if(rank==1)ach('tc','Juara Lintasan');save();
+setTimeout(()=>{cancelAnimationFrame(raf);G=null;sfx.win();show('res');$('#rb').innerHTML=`<div style="font-size:60px">${medal.slice(0,2)}</div><h2>MEDALI ${medal.slice(3)}</h2><h1>Posisi ${rank}/4</h1><p>⭐ Total skor: <b class=k>${sc}</b> · ⏱ ${Math.floor(tm/60)}:${('0'+Math.floor(tm%60)).slice(-2)}<br>✅ Benar: <b>${g.ok}</b> · ❌ Salah: <b>${g.no}</b> · 🎁 Power-up: <b>${g.pu}</b> · 🪙 Koin: ${g.coins}</p><small>Skor: benar +100, lap +50, koin +10, finish +200</small>`},1200)}
+
+// ---- Progres
+function renderProg(){const m=Object.keys(S.mat).length,t=Object.keys(S.done).length,pc=Math.round(m/4*40+t/3*40+Math.min(S.ok,20)/20*20),A={f:'Balapan Pertama',mg:'Jenius Matematika (20 benar)',pa:'Jawaban Sempurna',tm:'Master Trigonometri',tc:'Juara Lintasan'};
+$('#pg').innerHTML=`<div class="card"><h3>Penyelesaian: ${pc}%</h3><div class="stat" style="height:14px"><i style="width:${pc}%"></i></div>Materi dibaca: ${m}/4 · Lintasan selesai: ${t}/3 (${Object.keys(S.done).map(k=>TR[k].n).join(', ')||'-'})<br>Soal benar: ${S.ok} dari ${S.tot}</div><h3>Pencapaian</h3><div class="grid">${Object.keys(A).map(k=>`<div class="card" style="opacity:${S.ach[k]?1:.4}">${S.ach[k]?'🏅':'🔒'} ${A[k]}</div>`).join('')}</div><h3>Papan Peringkat</h3><div class="card">${S.hi.length?S.hi.map((h,i)=>`${i+1}. <b>${h.n}</b> — ${h.s} poin · ${h.t} · posisi ${h.p}`).join('<br>'):'Belum ada balapan.'}</div>`}
+
+// ---- Refleksi
+const RQ=['Apa yang kamu pelajari dari permainan ini?','Apa perbedaan utama grafik sinus dan cosinus?','Mengapa grafik tangen memiliki asimtot vertikal?','Materi apa yang paling mudah kamu pahami?','Materi apa yang masih sulit kamu pahami?','Apakah bentuk lintasan membantu kamu memahami grafik trigonometri?'],LV=['Sangat Paham','Paham','Cukup Paham','Belum Paham'],TP=['Fungsi Periodik','Grafik Sinus','Grafik Cosinus','Grafik Tangen'];let lv={};
+function renderRefl(){lv={};$('#rf').innerHTML=RQ.map((q,i)=>`<div class="card"><b>${i+1}. ${q}</b><textarea rows="2" id="rq${i}"></textarea></div>`).join('')+`<div class="card"><b>Tingkat pemahamanmu:</b>${TP.map((t,i)=>`<div class="rb">${t}: ${LV.map((l,j)=>`<button onclick="lv[${i}]=${j};$$('.rb')[${i}].querySelectorAll('button').forEach((b,x)=>b.classList.toggle('on',x==${j}))">${l}</button>`).join('')}</div>`).join('')}</div><button class="btn" onclick="sumRefl()">KIRIM REFLEKSI</button><button class="btn g" onclick="show('menu')">MENU</button>`}
+function sumRefl(){const a=RQ.map((_,i)=>$('#rq'+i).value.trim());if(Object.keys(lv).length<4||a.slice(0,3).some(x=>!x)){toast('Isi 3 pertanyaan pertama & semua tingkat pemahaman');return}S.refl={a,lv};save();const avg=Object.values(lv).reduce((x,y)=>x+y,0)/4,weak=TP.filter((_,i)=>lv[i]>=2);
+$('#rf').innerHTML=`<div class="card"><h3>Ringkasan Refleksi</h3>${TP.map((t,i)=>`${t}: <b class=k>${LV[lv[i]]}</b>`).join('<br>')}<p>${weak.length?'Perlu diulang di Garage: <b>'+weak.join(', ')+'</b>.':'Semua topik sudah kamu kuasai dengan baik!'}</p><p style="color:var(--c)"><b>${avg<=1?'Luar biasa! Kamu siap jadi juara trigonometri 🏆':'Terus berlatih! Setiap putaran membuatmu lebih cepat dan lebih paham 💪'}</b></p></div><button class="btn" onclick="show('garage')">ULANGI MATERI</button><button class="btn g" onclick="show('char')">BALAP LAGI</button><button class="btn g" onclick="show('menu')">MENU</button>`}
+music();
+</script></body></html>
